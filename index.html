@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Alpha Project - School Presentation</title>
+  <style>
+    :root{--bg:#071029;--card:#071226;--accent:#7c3aed;--accent2:#06b6d4;--muted:#9fb0c8;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#e6eef8;background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent), linear-gradient(180deg,#071029 0%, #071226 80%);overflow-x:hidden}
+
+    /* Header */
+    header{position:fixed;left:0;right:0;top:0;z-index:80;padding:10px 18px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 12px 40px rgba(12,18,30,0.7)}
+    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:600;transition:color .25s}
+    nav a.active,nav a:hover{color:#fff}
+
+    /* Intro overlay */
+    #intro{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%, rgba(124,58,237,0.12), transparent 20%), linear-gradient(180deg, rgba(2,6,23,0.9), rgba(2,6,23,0.65));display:flex;align-items:center;justify-content:center;z-index:200}
+    .intro-card{width:900px;max-width:95%;padding:36px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 30px 80px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03);display:flex;gap:24px;align-items:center}
+    .intro-left{flex:1}
+    .intro-logo{width:92px;height:92px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:white;box-shadow:0 18px 40px rgba(124,58,237,0.18);transform:translateY(-6px)}
+    h1.intro-title{margin:0;font-size:34px}
+    p.intro-sub{color:var(--muted);margin-top:8px}
+    .enter-btn{margin-top:18px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;font-weight:800;border:none;cursor:pointer;box-shadow:0 12px 36px rgba(6,182,212,0.08);transform:translateZ(0);transition:transform .18s}
+    .enter-btn:active{transform:scale(.98)}
+    .intro-right{width:260px}
+    .intro-visual{width:100%;height:180px;border-radius:12px;background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=60');background-size:cover;background-position:center;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+
+    /* Main content */
+    main{padding-top:90px}
+    .hero{padding:48px 0}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(2,6,23,0.45);border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0;font-size:32px}
+    p.lead{color:var(--muted);margin:12px 0 18px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(124,58,237,0.18);transition:transform .3s}
+
+    /* Animated info grid */
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .info-card{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);transition:transform .28s,box-shadow .28s}
+    .info-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+    .stat{font-size:22px;font-weight:800}
+    .meta{color:var(--muted);font-size:13px}
+
+    /* Detailed sections */
+    .section{margin-top:20px}
+    .two-col{display:grid;grid-template-columns:1fr 380px;gap:20px}
+    .list{margin-top:10px}
+    .list li{margin:8px 0}
+
+    /* Gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .gallery-grid img{width:100%;height:160px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .35s}
+    .gallery-grid img:hover{transform:scale(1.05)}
+
+    /* Contact form */
+    form{display:grid;gap:10px;margin-top:12px}
+    input,textarea,select{background:#041025;border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:8px;color:#e6eef8}
+
+    footer{padding:28px 20px;color:var(--muted);text-align:center;margin-top:36px}
+
+    /* responsive */
+    @media (max-width:980px){.hero-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}}
+
+    /* subtle animated background blobs */
+    .bg-blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.6;z-index:0}
+    .b1{width:420px;height:420px;left:-120px;top:40px;background:linear-gradient(135deg, rgba(124,58,237,0.18), rgba(6,182,212,0.12));}
+    .b2{width:300px;height:300px;right:-60px;bottom:-40px;background:linear-gradient(135deg, rgba(6,182,212,0.12), rgba(124,58,237,0.12));}
+
+  </style>
+</head>
+<body>
+  <div class="bg-blob b1" aria-hidden></div>
+  <div class="bg-blob b2" aria-hidden></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">AP</div>
+        <div>
+          <div style="font-weight:800">The Alpha Project</div>
+          <div style="font-size:12px;color:var(--muted)">School Presentation • Social & Economic Focus</div>
+        </div>
+      </div>
+      <nav id="mainNav">
+        <a href="#home" class="active" data-page="home">Home</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#details" data-page="details">Details</a>
+        <a href="#gallery" data-page="gallery">Gallery</a>
+        <a href="#contact" data-page="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Intro overlay (stays until user clicks Enter) -->
+  <div id="intro">
+    <div class="intro-card">
+      <div class="intro-left">
+        <div class="intro-logo">AP</div>
+        <h1 class="intro-title">Welcome to<br>The Alpha Project</h1>
+        <p class="intro-sub">A school presentation focused on Social & Economic development — interactive, bilingual, and made for classroom impact.</p>
+        <button class="enter-btn" id="enterBtn">Enter Presentation</button>
+        <div style="margin-top:10px;color:var(--muted);font-size:13px">Click Enter to begin. Use navigation to move between sections.</div>
+      </div>
+      <div class="intro-right">
+        <div class="intro-visual" role="img" aria-label="Students collaborating"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="container hero">
+      <div class="hero-grid">
+        <div>
+          <div class="card">
+            <h1>Exploring Social & Economic Development</h1>
+            <p class="lead">This presentation explains how education, technology, public policy, and local initiatives together drive long-term social and economic progress.</p>
+
+            <div class="info-grid">
+              <div class="info-card">
+                <div class="stat">Education</div>
+                <div class="meta">Access to quality education expands opportunity and skill-building.</div>
+              </div>
+              <div class="info-card">
+                <div class="stat">Health & Welfare</div>
+                <div class="meta">Improving health outcomes raises productivity and reduces inequality.</div>
+              </div>
+              <div class="info-card">
+                <div class="stat">Digital Access</div>
+                <div class="meta">Connectivity enables new jobs, remote learning, and small-business growth.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card section">
+            <h3>Quick Takeaways</h3>
+            <ul class="list">
+              <li>Investing in education yields long-term economic growth.</li>
+              <li>Entrepreneurship and skills training create resilient local economies.</li>
+              <li>Sustainable practices ensure future generations can thrive.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1509061007390-a0b9a2f3b840?auto=format&fit=crop&w=900&q=60" style="width:100%;border-radius:12px;display:block" alt="students collaboration">
+          </div>
+
+          <div class="card section" style="margin-top:16px">
+            <h4>Interactive Quiz</h4>
+            <p class="meta">Engage the class with a 3-question quiz that checks understanding.</p>
+            <button class="btn" id="startQuiz">Start Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container section">
+      <div class="card">
+        <h2>About Social & Economic Development</h2>
+        <p>Social development strengthens institutions, improves quality of life, and supports cultural vitality. Economic development focuses on income, jobs, productivity and the structures that make markets work.</p>
+
+        <div class="two-col" style="margin-top:16px">
+          <div>
+            <h3>Causes & Drivers</h3>
+            <ul class="list">
+              <li><strong>Policy:</strong> Good governance, public investment and social safety nets.</li>
+              <li><strong>Education:</strong> Widespread schooling and vocational training.</li>
+              <li><strong>Technology:</strong> Access to internet, digital tools and infrastructure.</li>
+              <li><strong>Private Sector:</strong> SMEs, startups and job creation.</li>
+            </ul>
+
+            <h3 style="margin-top:12px">Impacts</h3>
+            <ul class="list">
+              <li>Higher incomes and improved living standards.</li>
+              <li>Better health outcomes and reduced child mortality.</li>
+              <li>Greater gender equality and social inclusion.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="card" style="padding:14px">
+              <h4>Case Study: Local School-Led Program</h4>
+              <p class="meta">A school runs after-class skill workshops and a small makerspace — students learn digital skills, build prototypes and sell small crafts. Outcome: increased local income and student confidence.</p>
+              <ul class="list">
+                <li>Steps: training → prototyping → market sale</li>
+                <li>Outcomes: 20% increase in student micro-earnings (example)</li>
+                <li>Scalability: partnerships with local NGOs and microfinance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details (more depth) -->
+    <section id="details" class="container section">
+      <div class="card">
+        <h2>Details: Social & Economic Indicators</h2>
+        <p>Below are useful indicators and what they tell us about a community's development level.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+          <div class="info-card">
+            <div class="stat">Literacy Rate</div>
+            <div class="meta">% of population that can read and write — fundamental for other outcomes.</div>
+          </div>
+          <div class="info-card">
+            <div class="stat">Employment</div>
+            <div class="meta">Measures labor market health and access to decent work.</div>
+          </div>
+          <div class="info-card">
+            <div class="stat">Access to Healthcare</div>
+            <div class="meta">Availability of clinics, maternal care and vaccinations.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <h4>Practical Classroom Activities</h4>
+          <ol class="list">
+            <li>Survey local businesses: map jobs and skills required.</li>
+            <li>Run a mini social enterprise: students design, price and sell a product.</li>
+            <li>Design a community improvement plan: identify one local problem and propose a solution with a budget.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="container section">
+      <div class="card">
+        <h2>Gallery</h2>
+        <p>Click any image to open larger view.</p>
+        <div class="gallery-grid" id="galleryGrid">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=60" alt="community" />
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=60" alt="economy" />
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=60" alt="education" />
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=60" alt="technology" />
+          <img src="https://images.unsplash.com/photo-1564869730530-377c8e95aa48?auto=format&fit=crop&w=900&q=60" alt="innovation" />
+          <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=60" alt="teamwork" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container section">
+      <div class="card">
+        <h2>Contact & Feedback</h2>
+        <p>Share ideas, volunteer or ask questions about scaling the project.</p>
+        <form id="contactForm">
+          <input id="cname" placeholder="Name" required />
+          <input id="cemail" type="email" placeholder="Email" required />
+          <select id="cclass"><option>Class</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+          <textarea id="cmsg" placeholder="Message"></textarea>
+          <div style="display:flex;gap:10px;align-items:center"><button class="btn" type="submit">Send</button><div style="color:var(--muted);font-size:13px">(Demo only — front-end)</div></div>
+        </form>
+      </div>
+    </section>
+
+    <footer style="padding-bottom:80px">
+      <div class="container">© The Alpha Project — School Presentation • Social & Economic Focus</div>
+    </footer>
+  </main>
+
+  <!-- Lightbox modal for images -->
+  <div id="lightbox" style="position:fixed;inset:0;background:rgba(2,6,23,0.85);display:none;align-items:center;justify-content:center;z-index:190">
+    <div style="max-width:90%;max-height:90%"><img id="lbimg" src="" style="max-width:100%;max-height:100%;border-radius:8px"></div>
+  </div>
+
+  <!-- Simple Quiz modal -->
+  <div id="quizModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.7);z-index:210">
+    <div class="card" style="width:560px;max-width:95%">
+      <h3>Class Quiz</h3>
+      <div id="quizArea">
+        <div data-q="0">
+          <p>1) Which area helps both social and economic development most directly?</p>
+          <label><input type="radio" name="qq0" value="a"> Sports</label><br>
+          <label><input type="radio" name="qq0" value="b"> Education</label><br>
+          <label><input type="radio" name="qq0" value="c"> Entertainment</label>
+        </div>
+        <div data-q="1" style="display:none;margin-top:10px">
+          <p>2) Digital access mostly supports:</p>
+          <label><input type="radio" name="qq1" value="a"> Increased isolation</label><br>
+          <label><input type="radio" name="qq1" value="b"> New learning and jobs</label><br>
+          <label><input type="radio" name="qq1" value="c"> Less productivity</label>
+        </div>
+        <div data-q="2" style="display:none;margin-top:10px">
+          <p>3) A community workshop for students is an example of:</p>
+          <label><input type="radio" name="qq2" value="a"> Social initiative</label><br>
+          <label><input type="radio" name="qq2" value="b"> Tax policy</label><br>
+          <label><input type="radio" name="qq2" value="c"> Import regulation</label>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px">
+        <div id="qStatus" style="color:var(--muted)">Question 1 / 3</div>
+        <div>
+          <button id="nextQ" class="btn">Next</button>
+          <button id="closeQ" class="btn" style="background:#111">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navigation state
+    const navLinks = document.querySelectorAll('nav a');
+    function setActive(page){
+      navLinks.forEach(a=>a.classList.toggle('active', a.dataset.page===page));
+      document.querySelectorAll('main section').forEach(s=>s.style.display = s.id===page ? 'block' : 'none');
+      location.hash = page;
+    }
+    const start = (location.hash.replace('#','') || 'home');
+    setActive(start);
+    navLinks.forEach(a=>a.addEventListener('click', e=>{e.preventDefault();setActive(a.dataset.page);}));
+
+    // Intro: stay until Enter clicked
+    const intro = document.getElementById('intro');
+    document.getElementById('enterBtn').addEventListener('click', ()=>{ intro.style.display='none'; });
+
+    // Lightbox for gallery
+    document.getElementById('galleryGrid').addEventListener('click', e=>{ if(e.target.tagName==='IMG'){ document.getElementById('lbimg').src = e.target.src; document.getElementById('lightbox').style.display='flex'; }});
+    document.getElementById('lightbox').addEventListener('click', ()=>{ document.getElementById('lightbox').style.display='none'; });
+
+    // Quiz
+    const quizModal = document.getElementById('quizModal');
+    document.getElementById('startQuiz').addEventListener('click', ()=>{ quizModal.style.display='flex'; qIdx=0; showQ(); });
+    document.getElementById('closeQ').addEventListener('click', ()=>{ quizModal.style.display='none'; });
+    let qIdx = 0;
+    document.getElementById('nextQ').addEventListener('click', ()=>{ if(qIdx<2){ qIdx++; showQ(); } else { evaluate(); } });
+    function showQ(){ document.querySelectorAll('#quizArea [data-q]').forEach(d=>d.style.display='none'); document.querySelector(`#quizArea [data-q='${qIdx}']`).style.display='block'; document.getElementById('qStatus').textContent = `Question ${qIdx+1} / 3`; document.getElementById('nextQ').textContent = qIdx===2 ? 'Submit' : 'Next'; }
+    function evaluate(){ let score=0; if(document.querySelector('input[name=qq0]:checked')?.value==='b') score++; if(document.querySelector('input[name=qq1]:checked')?.value==='b') score++; if(document.querySelector('input[name=qq2]:checked')?.value==='a') score++; alert('Score: '+score+'/3'); quizModal.style.display='none'; }
+
+    // Contact form demo
+    document.getElementById('contactForm').addEventListener('submit', e=>{ e.preventDefault(); alert('Thanks for your message! (Demo)'); });
+
+    // Ensure images load — add fallback if image fails
+    document.querySelectorAll('img').forEach(img=>{ img.addEventListener('error', ()=>{ img.src='https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=900&q=60'; }); });
+
+    // Accessibility: allow Enter key to open intro
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && intro.style.display!=='none'){ intro.style.display='none'; } });
+  </script>
+</body>
+</html>
